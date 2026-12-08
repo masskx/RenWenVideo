@@ -13,6 +13,7 @@
 | [案例和提示词合集.md](案例和提示词合集.md) | yihui-dev/awesome-opus5-5-videos、athemeroy/awesome-claude-5-5-videos、joeseesun/opus-video-prompts | 703 条对标片索引、七类制作路径（按素材情况选）、写法经验 |
 | [../huashu-motion.md](../huashu-motion.md) | alchaincyf/huashu-motion | 第 0 帧即海报、节奏是对比、贯穿物件、**颜色是找来的不是编的**；文档和代码（引擎、12 个模板）都固定在库里 |
 | [xian-梵高做片法.md](xian-梵高做片法.md) | Xian 的长文 + xianxie6/landscape-explainer-video | 一句一画、具体代替抽象、底色就是情绪、一个画面一个主角、高潮多停 2 秒；道具招式库（仓库无许可，只记笔记、零件自己重写） |
+| [X热门项目-2026-12.md](X热门项目-2026-12.md) | heygen-com/hyperframes、JuneYaooo/rea-video、nexu-io/openmotion、OpenMontage、video-shotcraft、stickman-video-director | 2026-12 X 上正热的 agent 做片项目：拆赛道爆款当对标、20 秒样片关口、镜头配方卡、节拍卡点；附我们片子的节奏实测 |
 
 参考图：[lemo-知识类风格.jpg](lemo-知识类风格.jpg)（18 种适合知识类的风格 poster，CC BY 4.0 LemoLab）、[mg15-成片抽帧.jpg](mg15-成片抽帧.jpg)（12 支样片各 4 帧，MIT）。
 
