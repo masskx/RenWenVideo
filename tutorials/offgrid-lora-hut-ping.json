@@ -1,0 +1,146 @@
+{
+ "id": "offgrid-lora-hut-ping",
+ "title": "山里没网，3公里外怎么收到消息？",
+ "subtitle": "一块LoRa模块，和一张剖面图",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "tts": {
+  "provider": "minimax"
+ },
+ "leadMs": 100,
+ "tailMs": 300,
+ "series": "AI 工具 · 硬件",
+ "credit": "Jakob Maier《No Internet, No Problem: LoRa for an Off-Grid Alpine Hut》",
+ "source": "inputs/offgrid-lora-hut-ping/idea.md",
+ "maxSeconds": 50,
+ "score": {
+  "mood": "wonder",
+  "climax": "ridge",
+  "lifts": [
+   "ping",
+   "end"
+  ],
+  "silences": [
+   {
+    "scene": "clouds",
+    "at": 0,
+    "dur": 0.3
+   }
+  ]
+ },
+ "steps": [],
+ "look": {
+  "theme": "paper",
+  "frame": "full",
+  "header": false,
+  "tour": false,
+  "particles": false,
+  "mascot": false,
+  "cuts": {
+   "big": [
+    "cut"
+   ],
+   "small": [
+    "cut"
+   ]
+  },
+  "captions": "bar",
+  "pk": {
+   "bg": "#F1ECDF",
+   "panel": "#F6F2E8",
+   "ink": "#16161C",
+   "accent": "#CC221A",
+   "onAccent": "#F1ECDF",
+   "dim": "#686662"
+  },
+  "breaks": {}
+ },
+ "keywords": [
+  "没网",
+  "3公里",
+  "LoRa",
+  "省电",
+  "剖面",
+  "视线",
+  "868兆赫",
+  "每5分钟",
+  "厚云",
+  "窗边",
+  "小数据",
+  "一个数",
+  "水位"
+ ],
+ "scenes": [
+  {
+   "id": "hook",
+   "visual": "lora.hook",
+   "step": 0,
+   "pace": "normal",
+   "narration": "一间没网的山屋，{a}往3公里外的家里，{b}发出了一条消息。"
+  },
+  {
+   "id": "how",
+   "visual": "lora.how",
+   "step": 0,
+   "pace": "normal",
+   "narration": "没拉网线，也没用卫星，{a}用的是LoRa：{b}一种省电、专发小数据的无线电。"
+  },
+  {
+   "id": "profile",
+   "visual": "lora.profile",
+   "step": 0,
+   "pace": "normal",
+   "narration": "奥地利开发者Jakob Maier，{a}先拿高程数据，画出两地之间的剖面。"
+  },
+  {
+   "id": "ridge",
+   "visual": "lora.ridge",
+   "step": 0,
+   "pace": "normal",
+   "narration": "中间有道山脊，{a}可视线没被挡住。"
+  },
+  {
+   "id": "nodes",
+   "visual": "lora.nodes",
+   "step": 0,
+   "pace": "normal",
+   "narration": "两头各放一块868兆赫的模块，{a}厂家标称最远约3公里。"
+  },
+  {
+   "id": "ping",
+   "visual": "lora.ping",
+   "step": 0,
+   "pace": "normal",
+   "narration": "他让两边每5分钟互发一次。{a}插上充电宝，马上就收到了。"
+  },
+  {
+   "id": "clouds",
+   "visual": "lora.clouds",
+   "step": 0,
+   "pace": "normal",
+   "narration": "那天两地之间压着厚云，{a}设备也只是放在窗边。"
+  },
+  {
+   "id": "limit",
+   "visual": "lora.limit",
+   "step": 0,
+   "pace": "normal",
+   "narration": "但它只适合传小数据：{a}温度、电量这样的一个数。{b}想看视频，得另找带宽。"
+  },
+  {
+   "id": "next",
+   "visual": "lora.next",
+   "step": 0,
+   "pace": "normal",
+   "narration": "传感器还没接上，{a}他说这是下一步。"
+  },
+  {
+   "id": "end",
+   "visual": "lora.end",
+   "step": 0,
+   "pace": "normal",
+   "narration": "如果只能传回一个数，{a}你最想看温度、电量，{b}还是水位？"
+  }
+ ]
+}
