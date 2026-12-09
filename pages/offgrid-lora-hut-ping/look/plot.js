@@ -54,7 +54,7 @@ export function buildProgram(D) {
     mark(s.seg); if (s.lv && !(('lv' + s.lv) in marks)) marks['lv' + s.lv] = t; if (s.camp) marks['camp:' + s.seg + ':' + s.camp] = t;
     move(sx, sy, Z_UP);
     push({ type: 'drop', x0: x, y0: y, z0: Z_UP, z1: 0, dur: T_DROP, i, k });
-    const v = s.seg === 'number' ? 125 : VD;
+    const v = s.seg === 'mapline' || s.seg === 'los' ? 125 : VD;
     push({ type: 'ink', i, k, L: s.len, v, a: AD, dur: Math.max(.02, tTrap(s.len, v, AD)) });
     x = s.pts[s.pts.length - 2]; y = s.pts[s.pts.length - 1];
     nDone = k + 1;

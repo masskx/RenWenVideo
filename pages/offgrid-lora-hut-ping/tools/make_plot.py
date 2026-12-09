@@ -148,13 +148,16 @@ def dot(cx, cy, r, step=.32):
     return pts
 def rect(x0, y0, x1, y1): return [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
 
-# --- frame, credit, map frame (plotted before the film starts)
+# --- frame and map frame (plotted before the film starts)
 add([rect(8, 8, SHW - 8, SHH - 8)], BLACK, 'pre')
 add([rect(10, 10, SHW - 10, SHH - 10)], BLACK, 'pre')
 MAP = (18, 40, 262, 228)
 add([rect(*MAP)], BLACK, 'pre')
-label('credit', '据 Jakob Maier 原文重绘', SHW - 18, 30, 5.2, align='right')
-label('schem', '地形示意', MAP[0] + 5, MAP[3] - 5, 5.2)
+BAND = []
+KNOCK = []                                   # boxes on the map that the contours stop short of (labels and symbols)
+def knock(bb, m=1.6): KNOCK.append((bb[0] - m, bb[1] - m, bb[2] + m, bb[3] + m)); return bb
+def mlabel(*a, **kw): return knock(label(*a, **kw))
+knock(label('schem', '地形示意', MAP[0] + 5, MAP[3] - 5, 5.2))
 
 # --- terrain (invented), consistent with the published profile along A→B
 A = np.array([54.0, 196.0]); B = np.array([232.0, 72.0]); AB = B - A; LAB = float(np.linalg.norm(AB)); U = AB / LAB; NRM = np.array([U[1], -U[0]])
@@ -253,15 +256,81 @@ def order_nn(lines, start):
         l = rest.pop(best); l = l[::-1] if rev else l; out.append(l); cur = l[-1]
     return out
 
-# --- program: the two places and their names (black)
-add([circle(*A, 2.6)], BLACK, 'pts'); add([dot(*A, 1.0)], BLACK, 'pts')
+# ================= the program, in the order the film draws it (SEG_ORDER at the bottom sorts it)
+# how · the two places (black), the LoRa line
+add([circle(*A, 2.6)], BLACK, 'pts'); add([dot(*A, 1.0)], BLACK, 'pts'); knock((A[0] - 3, A[1] - 3, A[0] + 3, A[1] + 3))
 hut = [(B[0] - 3.4, B[1] + 2.6), (B[0] - 3.4, B[1] - 1.2), (B[0], B[1] - 4.4), (B[0] + 3.4, B[1] - 1.2), (B[0] + 3.4, B[1] + 2.6), (B[0] - 3.4, B[1] + 2.6)]
-add([hut], BLACK, 'pts')
-label('home', '家', A[0] + 6, A[1] + 15, 12, seg='pts', w=300)
-label('hut', '小屋 · 无网', B[0] - 6, B[1] - 12, 11, align='right', seg='pts', w=300)
+add([hut], BLACK, 'pts'); knock((B[0] - 4, B[1] - 5, B[0] + 4, B[1] + 3))
+mlabel('home', '家', A[0] + 6, A[1] + 15, 12, seg='pts', w=300)
+mlabel('hut', '小屋 · 无网', B[0] - 6, B[1] - 12, 11, align='right', seg='pts', w=300)
 label('lora', 'LoRa · 低功耗 · 小数据', 18, 30, 7.6, seg='lora', w=300)
+# profile · whose drawing this is (black)
+label('credit', '据 Jakob Maier 原文重绘', SHW - 18, 30, 5.2, align='right', seg='credit')
+
+# ridge · the line on the map (red, written fast) — nodes · the distance (red)
+add([[tuple(A + U * 3.2), tuple(B - U * 4.6)]], RED, 'mapline')
+ang = math.atan2(U[1], U[0]); mid = (A + B) / 2 + NRM * 6.5
+label('dist', '3.05 km', mid[0], mid[1], 9.5, pen=RED, seg='dist', align='center', rot=ang)
+BAND += [(LAB / 2 - 24, LAB / 2 + 24, 4.5, 15.5), (LAB / 2 - 24, LAB / 2 + 24, -16, -6.5)]
+# nodes · a module by a window at each end, 868 MHz, the maker's range under the line (black)
+def module(x, y):
+    add([rect(x, y, x + 10, y + 6.5), rect(x + 1.5, y + 1.5, x + 5.5, y + 4.5), [(x + 8.4, y), (x + 8.4, y - 7)], circle(x + 8.4, y - 7.6, .7, 16)], BLACK, 'nodes')
+    knock((x, y - 8.5, x + 10, y + 6.5))
+def window(x, y):
+    add([rect(x, y, x + 7, y + 8), [(x + 3.5, y), (x + 3.5, y + 8)], [(x, y + 4), (x + 7, y + 4)]], BLACK, 'nodes')
+    knock((x, y, x + 7, y + 8))
+window(24, 176); module(33, 177.5)
+mlabel('mhzA', '868 MHz', 24, 168, 5.6, seg='nodes')
+module(240, 75); window(252, 74.5)
+lo = (A + B) / 2 - NRM * 10.5
+label('rated', '标称约 3 km', lo[0], lo[1], 6.4, seg='nodes', align='center', rot=ang, w=300)
+
+# ping · a row: every 5 minutes (black), the pings (red), received at the hut (red)
+RY = 396
+label('every', '每 5 分钟互发一次', 18, RY + 3, 9, seg='pingrow', w=300)
+add([[(118, RY), (262, RY)]], BLACK, 'pingrow')
+for k in range(10): x = 124 + k * 15; add([[(x, RY - 2), (x, RY + 2)]], BLACK, 'pingrow')
+wave = [(x, RY - 10 + 2.6 * math.sin((x - 120) * 1.6) * math.sin(math.pi * (x - 120) / 24)) for x in np.arange(120, 144.05, .25)]
+add([wave], RED, 'ping')
+for k in range(10): add([dot(124 + k * 15, RY, 1.6)], RED, 'ping')
+bb = mlabel('recv', '收到', B[0] - 2, B[1] + 24, 8.5, pen=RED, seg='recv', w=300)
+add([[(bb[2] + 2.2, B[1] + 19.5), (bb[2] + 4.4, B[1] + 22.6), (bb[2] + 9.6, B[1] + 14.6)]], RED, 'recv'); knock((bb[2], B[1] + 13, bb[2] + 11, B[1] + 24))
+
+# next · the sensors, not there yet: a dashed box by the hut (black)
+def dashed(pts, on=1.8, off=1.2):
+    out = []; carry = 0.0; draw = True; cur = [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        L = math.dist(a, b); d = 0.0
+        while d < L:
+            step = min((on if draw else off) - carry, L - d); d += step; carry += step
+            q = (a[0] + (b[0] - a[0]) * d / L, a[1] + (b[1] - a[1]) * d / L)
+            if draw: cur.append(q)
+            if carry >= (on if draw else off) - 1e-9:
+                if draw: out.append(cur)
+                draw = not draw; carry = 0.0; cur = [q]
+    if draw and len(cur) > 1: out.append(cur)
+    return out
+SB = (206, 104, 258, 117)
+add(dashed(rect(*SB)), BLACK, 'next'); knock(SB)
+add(dashed([(247, 101.5), (247, 83)]), BLACK, 'next'); knock((246, 83, 248, 104))
+label('sensor', '传感器 · 下一步', (SB[0] + SB[2]) / 2, SB[3] - 3.6, 6, seg='next', align='center', w=300)
 
 # --- contours (ochre), from the summit outward, every 10 m; index contours every 50 m drawn twice
+def inside(p):
+    if any(b[0] <= p[0] <= b[2] and b[1] <= p[1] <= b[3] for b in KNOCK): return True
+    for (t0, t1, s0, s1) in BAND:
+        px = p[0] - A[0]; py = p[1] - A[1]; t = px * U[0] + py * U[1]; sn = px * NRM[0] + py * NRM[1]
+        if t0 <= t <= t1 and s0 <= sn <= s1: return True
+    return False
+def clip_knock(line):
+    out = []; cur = []
+    for p in line:
+        if inside(p):
+            if len(cur) > 1: out.append(cur)
+            cur = []
+        else: cur.append(p)
+    if len(cur) > 1: out.append(cur)
+    return [l for l in out if sum(math.dist(a, b) for a, b in zip(l, l[1:])) > 1.5]
 LEVELS = list(range(560, 1450, 10))
 CT = contours(LEVELS)
 LIFT = []
@@ -269,7 +338,8 @@ cur = (150, 70)
 for lv in sorted(LEVELS, reverse=True):
     lines = [smooth(l) for l in CT[lv]]
     lines = [l for l in lines if sum(math.dist(a, b) for a, b in zip(l, l[1:])) > 4]
-    for l in order_nn(lines, cur):
+    pieces = [q for l in lines for q in clip_knock(l)]
+    for l in order_nn(pieces, cur):
         add([l], OCHRE, 'contour', lv=lv, **({'dbl': 1} if lv % 50 == 0 else {})); cur = l[-1]
         LIFT.append({'lv': lv, 'pts': [round(v, 2) for q in l for v in (q[0], q[1], (lv - 540))]})
 
@@ -291,17 +361,32 @@ for x in xs_h:
     km = (x - PX0) / (PX1 - PX0) * KM; _, yt = pxy(km, prof(km)); seg = [(x, yt + .5), (x, PYB - .3)]
     hat.append(seg[::-1] if flip else seg); flip = not flip
 add(hat, OCHRE, 'hatch')
-# line of sight (red), the same line on the map, the distance, OK
+# line of sight (red) and OK on the profile
 LOS0 = pxy(0, 555); LOS1 = pxy(KM, 1130)
-add([[tuple(A + U * 3.2), tuple(B - U * 4.6)]], RED, 'mapline')
 add([[LOS0, LOS1]], RED, 'los')
-ang = math.atan2(U[1], U[0]); mid = (A + B) / 2 + NRM * 6.5
-label('dist', '3.05 km', mid[0], mid[1], 9.5, pen=RED, seg='dist', align='center', rot=ang)
 label('ok', 'OK', LOS1[0] - 12, LOS1[1] + 19, 8, pen=RED, seg='ok', align='right')
-# first Fresnel zone at 868 MHz (blue): r = sqrt(λ d1 d2 / D), drawn at the chart's scale, with a light hatch
+# clouds · the day's cloud deck between the two places (blue), the first Fresnel zone at 868 MHz (blue)
+def los_h(km): return 555 + (1130 - 555) * km / KM
+def ctop(k): return 772 + 14 * abs(math.sin(k * 7.5)) + 5 * math.sin(k * 3)
+def cbot(k): return max(705, float(prof(k)) + 10)
+ch = []
+for a_, b_ in ((.05, .72), (1.16, 2.05)):
+    cl_k = np.linspace(a_, b_, 80)
+    add([[pxy(k, ctop(k)) for k in cl_k] + [pxy(k, cbot(k)) for k in cl_k[::-1]] + [pxy(cl_k[0], ctop(cl_k[0]))]], BLUE, 'cloud')
+    flip = False
+    for h in np.arange(711, 792, 6):
+        run = []; segs_ = []
+        for k in np.linspace(a_ + .01, b_ - .01, 160):
+            if cbot(k) + 2 < h < ctop(k) - 2: run.append(pxy(k, h))
+            else:
+                if len(run) > 1: segs_.append(run)
+                run = []
+        if len(run) > 1: segs_.append(run)
+        for r in segs_: ch.append(r[::-1] if flip else r); flip = not flip
+add(ch, BLUE, 'cloud')
+cx_, cy_ = pxy(.35, 800); label('cloudlbl', '厚云', cx_, cy_, 6.4, pen=BLUE, seg='cloud', w=300)
 lam = 3e8 / 868e6
 def fr(km): d1 = km * 1000; d2 = (KM - km) * 1000; return math.sqrt(max(0, lam * d1 * d2 / (KM * 1000)))
-def los_h(km): return 555 + (1130 - 555) * km / KM
 up = [pxy(k, los_h(k) + fr(k)) for k in kms]; dn = [pxy(k, los_h(k) - fr(k)) for k in kms]
 add([up, dn[::-1]], BLUE, 'fresnel')
 fh = []
@@ -315,23 +400,26 @@ rk = .95; rx, ry = pxy(rk, prof(rk))
 add([[(rx, ry - 2), (rx, ry - 13)]], BLACK, 'plbl')
 label('ridge', '山脊', rx, ry - 15.5, 6.4, seg='plbl', w=300, align='center')
 
-# --- pings (black row, red dots), "收到 ✓" at the hut
-RY = 396
-label('every', '每 5 分钟互发一次', 18, RY + 3, 9, seg='pingrow', w=300)
-add([[(118, RY), (262, RY)]], BLACK, 'pingrow')
-for k in range(10): x = 124 + k * 15; add([[(x, RY - 2), (x, RY + 2)]], BLACK, 'pingrow')
-wave = [(x, RY - 10 + 2.6 * math.sin((x - 120) * 1.6) * math.sin(math.pi * (x - 120) / 24)) for x in np.arange(120, 144.05, .25)]
-add([wave], RED, 'ping')
-for k in range(10): add([dot(124 + k * 15, RY, 1.6)], RED, 'ping')
-bb = label('recv', '收到', B[0] - 2, B[1] + 19, 8.5, pen=RED, seg='recv', w=300)
-add([[(bb[2] + 2.2, B[1] + 14.5), (bb[2] + 4.4, B[1] + 17.6), (bb[2] + 9.6, B[1] + 9.6)]], RED, 'recv')
+# limit · what it can carry (black), a tick and a cross (red)
+LX, LY = 60, 266
+label('lim1', '能传：温度、电量这样的一个数', LX, LY, 6.6, seg='limit', w=300)
+label('lim2', '视频：另找带宽', LX, LY + 13, 6.6, seg='limit', w=300)
+add([[(LX - 8.5, LY - 3), (LX - 6.3, LY - .2), (LX - 2, LY - 6.5)]], RED, 'limitmk')
+add([[(LX - 8, LY + 7.5), (LX - 2.8, LY + 12.7)], [(LX - 2.8, LY + 7.5), (LX - 8, LY + 12.7)]], RED, 'limitmk')
 
-# --- the question (black), three boxes
+# end · the question and three boxes (black)
 QY = 424
 label('q', '只能传回一个数，你最想看？', 18, QY, 10, seg='end', w=300)
 for k, wd in enumerate(['温度', '电量', '水位']):
     x = 24 + k * 82; add([rect(x, QY + 9, x + 11, QY + 20)], BLACK, 'end'); label(f'opt{k}', wd, x + 15, QY + 20, 12, seg='end', w=300)
 
+# ================= order: what the film draws when (pre first; then scene by scene)
+SEG_ORDER = ['pre', 'pts', 'lora', 'credit', 'contour', 'profile', 'hatch', 'plbl', 'mapline', 'dist', 'nodes', 'pingrow', 'ping', 'recv',
+             'cloud', 'fresnel', 'los', 'ok', 'limit', 'limitmk', 'next', 'end']
+STROKES.sort(key=lambda s: SEG_ORDER.index(s['seg']))
+for b in BLOCKS:
+    ks = [i for i, s in enumerate(STROKES) if s.get('txt') == b['id']]
+    b['s0'], b['s1'] = (min(ks), max(ks) + 1) if ks else (0, 0)
 json.dump({'sheet': [SHW, SHH], 'strokes': STROKES, 'blocks': BLOCKS, 'lift': LIFT, 'A': A.tolist(), 'B': B.tolist(),
            'hA': 555, 'hB': 1130, 'xsec': [[round(float(v), 2) for v in (*(A + U * LAB * t), prof(t * KM))] for t in np.linspace(0, 1, 160)], 'base': 540, 'profile': {'x0': PX0, 'x1': PX1, 'yb': PYB, 'yt': PYT}},
           open(OUT, 'w'), separators=(',', ':'))

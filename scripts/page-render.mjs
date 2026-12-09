@@ -16,7 +16,7 @@
 //
 //   node scripts/page-render.mjs pages/demo/hello                         → pages/demo/hello/out/video.mp4
 //   node scripts/page-render.mjs pages/demo/hello --stills 0.5,2,4        → out/stills/<t>.png (look at them)
-//   options: --root <folder> (serve another tree)  --out file.mp4  --from 0 --to 6  --fps 30  --w 1080 --h 1920  --mb 4 --shutter 0.5 (motion blur)  --crf 16
+//   options: --query 'ss=1&x=y' (appended to the page URL)  --root <folder> (serve another tree)  --out file.mp4  --from 0 --to 6  --fps 30  --w 1080 --h 1920  --mb 4 --shutter 0.5 (motion blur)  --crf 16
 //
 // Use the clip in a tutorial as a scene backdrop (<OffthreadVideo>) or a whole scene, so the voice, captions and covers
 // stay in the Remotion pipeline. How and when: docs/video-craft/导演方法.md §三.4.
@@ -115,7 +115,7 @@ try {
   const attr = (k) => +(html.match(new RegExp(`data-${k}="(\\d+)"`))?.[1] ?? 0);
   await page.setViewport(huashu ? {width: attr('width') || 1920, height: attr('height') || 1080} : {width: +(opt.w ?? 1080), height: +(opt.h ?? 1920)});
   if (huashu) await page.evaluateOnNewDocument(`window.__omConfig={video:'seek'};window.__omVariables={};\n${fs.readFileSync(OM_ENGINE, 'utf8')}`);
-  await page.goto(url, {waitUntil: 'load', timeout: 180000});
+  await page.goto(url + (opt.query ? `?${opt.query}` : ''), {waitUntil: 'load', timeout: 180000});
   await page.waitForFunction('window.__ready === true || window.READY === true || window.__omReady === true || !!window.__omBootFailed', {timeout: 300000, polling: 100});
   const failed = await page.evaluate(() => window.__omBootFailed);
   if (failed) throw new Error(`the composition did not start: ${failed}`);

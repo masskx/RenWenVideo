@@ -1,0 +1,269 @@
+{
+  "id": "offgrid-lora-hut-ping",
+  "voice": "minimax",
+  "rate": null,
+  "fps": 30,
+  "leadMs": 100,
+  "totalFrames": 1470,
+  "scenes": [
+    {
+      "id": "hook",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/01-hook.mp3",
+      "audioMs": 4258,
+      "startFrame": 0,
+      "durationFrames": 140,
+      "cues": {
+        "a": 1300,
+        "b": 2907
+      },
+      "captions": [
+        {
+          "text": "一间没网的山屋",
+          "startMs": 144,
+          "endMs": 1300
+        },
+        {
+          "text": "往3公里外的家里",
+          "startMs": 1300,
+          "endMs": 2907
+        },
+        {
+          "text": "发出了一条消息",
+          "startMs": 2907,
+          "endMs": 4599
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/02-how.mp3",
+      "audioMs": 5930,
+      "startFrame": 140,
+      "durationFrames": 190,
+      "cues": {
+        "a": 1849,
+        "b": 3207
+      },
+      "captions": [
+        {
+          "text": "没拉网线，也没用卫星",
+          "startMs": 144,
+          "endMs": 1849
+        },
+        {
+          "text": "用的是LoRa",
+          "startMs": 1849,
+          "endMs": 3207
+        },
+        {
+          "text": "一种省电",
+          "startMs": 3207,
+          "endMs": 4115
+        },
+        {
+          "text": "专发小数据的无线电",
+          "startMs": 4115,
+          "endMs": 6172
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/03-profile.mp3",
+      "audioMs": 5564,
+      "startFrame": 330,
+      "durationFrames": 179,
+      "cues": {
+        "a": 2233
+      },
+      "captions": [
+        {
+          "text": "奥地利开发者Jakob Maier",
+          "startMs": 144,
+          "endMs": 2233
+        },
+        {
+          "text": "先拿高程数据",
+          "startMs": 2233,
+          "endMs": 3582
+        },
+        {
+          "text": "画出两地之间的剖面",
+          "startMs": 3582,
+          "endMs": 5807
+        }
+      ]
+    },
+    {
+      "id": "ridge",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/04-ridge.mp3",
+      "audioMs": 2691,
+      "startFrame": 509,
+      "durationFrames": 93,
+      "cues": {
+        "a": 1167
+      },
+      "captions": [
+        {
+          "text": "中间有道山脊",
+          "startMs": 144,
+          "endMs": 1167
+        },
+        {
+          "text": "可视线没被挡住",
+          "startMs": 1167,
+          "endMs": 2982
+        }
+      ]
+    },
+    {
+      "id": "nodes",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/05-nodes.mp3",
+      "audioMs": 5198,
+      "startFrame": 602,
+      "durationFrames": 168,
+      "cues": {
+        "a": 2767
+      },
+      "captions": [
+        {
+          "text": "两头各放一块868兆赫的模块",
+          "startMs": 144,
+          "endMs": 2767
+        },
+        {
+          "text": "厂家标称最远约3公里",
+          "startMs": 2767,
+          "endMs": 5520
+        }
+      ]
+    },
+    {
+      "id": "ping",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/06-ping.mp3",
+      "audioMs": 4545,
+      "startFrame": 770,
+      "durationFrames": 149,
+      "cues": {
+        "a": 2544
+      },
+      "captions": [
+        {
+          "text": "他让两边每5分钟互发一次",
+          "startMs": 144,
+          "endMs": 2544
+        },
+        {
+          "text": "插上充电宝",
+          "startMs": 2544,
+          "endMs": 3459
+        },
+        {
+          "text": "马上就收到了",
+          "startMs": 3459,
+          "endMs": 4874
+        }
+      ]
+    },
+    {
+      "id": "clouds",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/07-clouds.mp3",
+      "audioMs": 3814,
+      "startFrame": 919,
+      "durationFrames": 127,
+      "cues": {
+        "a": 1922
+      },
+      "captions": [
+        {
+          "text": "那天两地之间压着厚云",
+          "startMs": 144,
+          "endMs": 1922
+        },
+        {
+          "text": "设备也只是放在窗边",
+          "startMs": 1922,
+          "endMs": 4045
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/08-limit.mp3",
+      "audioMs": 5747,
+      "startFrame": 1046,
+      "durationFrames": 185,
+      "cues": {
+        "a": 1833,
+        "b": 3775
+      },
+      "captions": [
+        {
+          "text": "但它只适合传小数据",
+          "startMs": 144,
+          "endMs": 1833
+        },
+        {
+          "text": "温度、电量这样的一个数",
+          "startMs": 1833,
+          "endMs": 3775
+        },
+        {
+          "text": "想看视频，得另找带宽",
+          "startMs": 3775,
+          "endMs": 5960
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/09-next.mp3",
+      "audioMs": 2821,
+      "startFrame": 1231,
+      "durationFrames": 97,
+      "cues": {
+        "a": 1211
+      },
+      "captions": [
+        {
+          "text": "传感器还没接上",
+          "startMs": 144,
+          "endMs": 1211
+        },
+        {
+          "text": "他说这是下一步",
+          "startMs": 1211,
+          "endMs": 3104
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "audioSrc": "audio/tutorials/offgrid-lora-hut-ping/10-end.mp3",
+      "audioMs": 4310,
+      "startFrame": 1328,
+      "durationFrames": 142,
+      "cues": {
+        "a": 1433,
+        "b": 3286
+      },
+      "captions": [
+        {
+          "text": "如果只能传回一个数",
+          "startMs": 144,
+          "endMs": 1433
+        },
+        {
+          "text": "你最想看温度",
+          "startMs": 1433,
+          "endMs": 2836
+        },
+        {
+          "text": "电量，还是水位？",
+          "startMs": 2836,
+          "endMs": 4392
+        }
+      ]
+    }
+  ]
+}

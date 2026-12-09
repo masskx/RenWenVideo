@@ -4,7 +4,7 @@
 >
 > **这次先用模板自己的引擎验画面**（dankoe-agency-skill 的教训：先选好看、合题的模板，在它自己的代码上出静帧，再写细节；用户 2026-12-09 连看三版不满意）。
 >
-> 静帧（2026-12-09，在模板引擎上渲的）：`pages/offgrid-lora-hut-ping/look/`（`main.js` 机器和镜头，`plot.js` / `post.js` 拷自模板并保留 MIT 声明，图纸由 `tools/make_plot.py` 生成 `plot.json`）；四张 `look/stills/style-0…3.jpg`，和对标并排 `look/stills/styleframes.jpg`。成片同一套引擎，用 `scripts/page-render.mjs` 逐帧渲染，字幕在 Remotion 里叠。
+> 静帧（2026-12-09，在模板引擎上渲的）：`pages/offgrid-lora-hut-ping/look/`（`main.js` 机器和镜头，`plot.js` / `post.js` 拷自模板并保留 MIT 声明，图纸由 `tools/make_plot.py` 生成 `plot.json`）；四张 `look/stills/style-0…3.jpg`，和对标并排 `look/stills/styleframes.jpg`。成片同一套引擎，用 `scripts/page-render.mjs` 逐帧渲染，字幕在 Remotion 里叠。字幕用纸色标签（`CaptionLabel`：米白圆角标签 + 霞鹜文楷 + 墨色字）：第一版用的 `bar` 是深色字 + 黑影，压在横梁的钢杆、暗处立起来的地形上读不出来（2026-12-09 成片自查）。
 
 **时长：约 46 秒（目标 40–48 秒）。** 依据：知识快讯 35–50 秒表现最好（hooks.md §四）；策划写“约 40 秒”，口播 256 字 × 实测 5.4–5.6 字/秒 ≈ 46–47 秒，多出的是“868 兆赫 / 每 5 分钟 / 厚云”三个原文里的具体事实，值得留；核心数字“3 公里”在第 2 秒说出。`maxSeconds` 50 是保险，超了先删 next 一场。
 
@@ -36,9 +36,9 @@
 
 ## 封面卡
 
-- 模板：问题型（山里没网怎么传消息）；海报式封面（台灯下画好的图纸，`coverCard.poster`，封面.md §〇·五）
+- 模板：冲突型（“山里没网”却“3公里外收到了”）；海报式封面（`coverCard.poster` = `lora.poster`，封面.md §〇·五：成片引擎自己用 `?poster=1` 渲的三张底图，标题压在台灯外的暗处）
 - 封面标题：“山里没网 / 3公里外收到了”（两行，写在纸上，红笔写“3公里”）
-- 锚点：等高线 + 剖面 + 红色视线 + 停在终点的笔
+- 锚点：招牌镜头本身——沿“家 → 小屋”立起来的地形幕、从山脊上方拉过去的红色视线、停在「收到 ✓」旁的红笔；藏的细节是右下角一行小字「868 MHz · 3.05 km / 地形示意 · 据 Jakob Maier 原文重绘」
 - 辅助句：一块LoRa模块 + 一张剖面图
 - 颜色：墨黑 #16161C 字 / 奶油纸 #F1ECDF（对比约 15:1）；红 #CC221A 只给视线和“3公里”
 - 冒充检查：不用作者照片、头像或网站界面；剖面图是按他公开的图重画的示意，纸上标「据作者剖面图重绘 · 示意」
@@ -68,3 +68,10 @@
 - Jakob Maier，《No Internet, No Problem: LoRa for an Off-Grid Alpine Hut》，2026-12-06：https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/ （事实全部出自这里；作者的照片和剖面图没有再发布许可，片中剖面是按公开图重画的示意，标「据作者剖面图重绘 · 示意」）
 - Hacker News 讨论：https://news.ycombinator.com/item?id=50793627 （2026-12-09 查：597 分、199 条评论）
 - 模板：Lemo-Opuscar by Lemomo (LemoLab)，Pen Plotter（https://github.com/lemomo-ai/lemo-opuscar）；文档 CC BY-NC 4.0，按其许可照做；引擎代码 MIT，拷进 `pages/offgrid-lora-hut-ping/` 时保留版权和许可说明
+
+## 成片自查（自评，非独立；2026-12-09）
+
+- 机器检查：brief 过（1 条提醒：how 一句 25 字）、echo 过、cover 过、richness 过（平均变化 46.8，最长静止 0.03 秒）、clutter 过、lint 过；响度 −15.2 LUFS，49.1 秒，30 MB。
+- 并排（`qa/offgrid-lora-hut-ping/jury/compare.jpg`）：和最近三支（xupt-half-radio、workbuddy-15-skills、weight-space-programming）结构、开场、招牌、镜头路线、配乐形状、结尾六项都不同；和四张静帧一致。
+- 改过的三处：① 写字的近景整屏是车架 → 机位抬到 30 cm 以上、56° 前俯；② `bar` 字幕在钢杆和暗处读不出 → 纸色标签；③ 结尾三个勾选框出画 → 拉远重渲最后 5 秒。
+- 还剩的：近景里车架仍占画面上沿约三分之一（模板的机器本来就在画面里）；limit 一场写字较慢（约 6 秒两行）；封面 3:4 / 6:7 右下那行小字压在图纸上，凑近才看得到（本来就是藏的细节）。

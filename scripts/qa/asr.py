@@ -2,7 +2,7 @@
 so a misread number, a swallowed English name or a dropped clause is caught before the render, not by a viewer.
 After lemo-opuscar's core/tts/asr_check.py (MIT; rewritten for our timeline, MiniMax voice and Chinese numbers).
 
-  python scripts/qa/asr.py <id> [--model small] [--threshold 0.8] [--scene hook]
+  python scripts/qa/asr.py <id> [--model=small] [--threshold=0.8] [--scene=hook]
 
 Reads tutorials/<id>.timeline.json and each scene's public/audio/tutorials/<id>/<nn>-<scene>.words.json ("spoken" =
 exactly what was sent to the voice). Both texts are normalised (punctuation, spaces, case; Chinese numerals → digits,

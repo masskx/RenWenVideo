@@ -41,6 +41,7 @@ import {openaiEthFalseScenes} from './openai-eth-false';
 import {anthropicPhdCareerResetScenes} from './anthropic-phd-career-reset';
 import {aiMoreWorkBurnoutScenes} from './ai-more-work-burnout';
 import {suanliHubUnderseaDcScenes} from './suanli-hub-undersea-dc';
+import {LORA_POSTERS, offgridLoraHutPingScenes} from './offgrid-lora-hut-ping';
 import {gemini4CarbonScenes} from './gemini4-carbon';
 import {llmSamePromptScenes} from './llm-same-prompt-diff-output';
 import {mistralLarge4Scenes} from './mistral-large4-open-weights';
@@ -112,6 +113,7 @@ export const sceneRegistry: Record<string, SceneComponent> = {
   ...anthropicPhdCareerResetScenes,
   ...aiMoreWorkBurnoutScenes,
   ...suanliHubUnderseaDcScenes,
+  ...offgridLoraHutPingScenes,
   ...gemini4CarbonScenes,
   ...llmSamePromptScenes,
   ...mistralLarge4Scenes,
@@ -145,4 +147,5 @@ export const posterRegistry: Record<string, React.FC<{ratio: CoverRatio; w: numb
   ...XUPT_HALF_RADIO_POSTERS,
   ...PNP_POSTERS,
   ...OL_POSTERS,
+  ...LORA_POSTERS,
 };

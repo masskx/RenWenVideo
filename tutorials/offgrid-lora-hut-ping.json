@@ -27,7 +27,8 @@
     "at": 0,
     "dur": 0.3
    }
-  ]
+  ],
+  "climaxAt": 2.2
  },
  "steps": [],
  "look": {
@@ -45,7 +46,7 @@
     "cut"
    ]
   },
-  "captions": "bar",
+  "captions": "label",
   "pk": {
    "bg": "#F1ECDF",
    "panel": "#F6F2E8",
@@ -142,5 +143,24 @@
    "pace": "normal",
    "narration": "如果只能传回一个数，{a}你最想看温度、电量，{b}还是水位？"
   }
- ]
+ ],
+ "musicSrc": "audio/tutorials/offgrid-lora-hut-ping/score.mp3",
+ "musicVolume": 0.142,
+ "musicDuckDb": 10,
+ "coverCard": {
+  "poster": "lora.poster",
+  "template": "conflict",
+  "headline": [
+   "山里没网",
+   "3公里外收到了"
+  ],
+  "support": "一块 LoRa 模块 · 一张剖面图",
+  "tag": "868 MHz · 地形示意",
+  "colors": {
+   "bg": "#000000",
+   "text": "#F1ECDF",
+   "accent": "#CC221A",
+   "dim": "#A79E8C"
+  }
+ }
 }
