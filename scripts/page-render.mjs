@@ -28,7 +28,11 @@ import {fileURLToPath} from 'node:url';
 import puppeteer from 'puppeteer-core';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = process.env.PAGE_CHROME || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+// The container's Chromium moves between images (chromium-1194/chrome-linux → chromium-1243/chrome-linux64 → /opt/pw-browsers/chromium):
+// take the first that exists, as the Remotion renders do; PAGE_CHROME overrides.
+const CHROME = process.env.PAGE_CHROME || ['/opt/pw-browsers/chromium-1243/chrome-linux64/chrome', '/opt/pw-browsers/chromium/chrome-linux64/chrome',
+  '/opt/pw-browsers/chromium', '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'].find((p) => { try { return fs.statSync(p).isFile(); } catch { return false; } })
+  || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
 const FONT_FALLBACK = process.env.PAGE_FONT_FALLBACK || '/root/.local/share/fonts/NotoSansCJKsc-VF.otf';
 // A missing font gets a static weight of 思源黑体 that matches its file name (a variable font loaded through FontFace without
 // a weight renders Regular, so a page asking for NotoSansSC-900.woff got thin type). The weights ship with the repo
