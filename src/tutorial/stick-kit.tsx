@@ -113,14 +113,14 @@ export const GroundLine: React.FC<{x0: number; x1: number; gy: number; pal: Pal;
 </g>;
 
 /** The electrified grid floor of Seligman's shuttle box, as bars under the line (drawn fresh, side view). */
-export const ShockFloor: React.FC<{x0: number; x1: number; gy: number; pal: Pal; live?: number}> = ({x0, x1, gy, pal, live = 0}) => {
+export const ShockFloor: React.FC<{x0: number; x1: number; gy: number; pal: Pal; live?: number; k?: number}> = ({x0, x1, gy, pal, live = 0, k = 1}) => {
   const bars = [] as React.ReactNode[];
-  for (let x = x0; x <= x1; x += 26) bars.push(<line key={x} x1={x} x2={x - 14} y1={gy + 6} y2={gy + 30} stroke={live > 0 ? pal.mute : pal.tint} strokeOpacity={live > 0 ? 0.5 + 0.5 * live : 1} strokeWidth={5} strokeLinecap="round" />);
-  return <g>{bars}<line x1={x0 - 14} x2={x1} y1={gy + 34} y2={gy + 34} stroke={pal.tint} strokeWidth={3} /></g>;
+  for (let x = x0; x <= x1; x += 26 * k) bars.push(<line key={x} x1={x} x2={x - 14 * k} y1={gy + 6 * k} y2={gy + 30 * k} stroke={live > 0 ? pal.mute : pal.tint} strokeOpacity={live > 0 ? 0.5 + 0.5 * live : 1} strokeWidth={Math.max(2, 5 * k)} strokeLinecap="round" />);
+  return <g>{bars}<line x1={x0 - 14 * k} x2={x1} y1={gy + 34 * k} y2={gy + 34 * k} stroke={pal.tint} strokeWidth={Math.max(1.5, 3 * k)} /></g>;
 };
 
-export const LowWall: React.FC<{x: number; gy: number; h?: number; pal: Pal}> = ({x, gy, h = 64, pal}) =>
-  <rect x={x - 9} y={gy - h} width={18} height={h} rx={4} fill={pal.paper} stroke={pal.ink} strokeWidth={6} />;
+export const LowWall: React.FC<{x: number; gy: number; h?: number; pal: Pal; k?: number; col?: string}> = ({x, gy, h = 64, pal, k = 1, col}) =>
+  <rect x={x - 20 * k} y={gy - h} width={40 * k} height={h} rx={5 * k} fill={pal.paper} stroke={col ?? pal.ink} strokeWidth={Math.max(2, 6 * k)} />;
 
 /** A dog in the same even line, lying down (Seligman's dog after the shocks) or standing; s ≈ its length. */
 export const LineDog: React.FC<{x: number; gy: number; s: number; pal: Pal; down?: boolean; grey?: boolean; mirror?: boolean}> = ({x, gy, s, pal, down, grey, mirror}) => {
@@ -137,17 +137,17 @@ export const LineDog: React.FC<{x: number; gy: number; s: number; pal: Pal; down
     <path d={`M${P(0.54, 0.23)} Q${P(0.47, 0.16)} ${P(0.5, 0.07)}`} />{/* drooping ear */}
     <path d={`M${P(-0.48, 0.04)} Q${P(-0.66, 0.0)} ${P(-0.6, 0.12)}`} />{/* tail on the floor */}
   </g>;
-  // standing, cowed: head low, ear down, tail tucked
+  // standing, cowed: one paper-filled body (so it reads as a mass at phone size), back arched, a round head hung below
+  // the back with a short muzzle and a floppy ear, tail tucked under the belly
   return <g fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">
-    <path d={`M${P(-0.42, 0.46)} Q${P(0, 0.54)} ${P(0.36, 0.44)}`} />
-    <path d={`M${P(-0.34, 0.36)} Q${P(0, 0.3)} ${P(0.3, 0.36)}`} />
-    <path d={`M${P(-0.36, 0.42)} Q${P(-0.42, 0.2)} ${P(-0.38, 0)}`} /><path d={`M${P(-0.24, 0.38)} Q${P(-0.22, 0.18)} ${P(-0.26, 0)}`} />
-    <path d={`M${P(0.28, 0.4)} L${P(0.3, 0)}`} /><path d={`M${P(0.38, 0.42)} L${P(0.42, 0)}`} />
-    <path d={`M${P(0.36, 0.44)} Q${P(0.5, 0.42)} ${P(0.55, 0.33)}`} />
-    <circle cx={X(0.6)} cy={Y(0.27)} r={0.085 * s} fill={pal.paper} />
-    <path d={`M${P(0.66, 0.23)} L${P(0.77, 0.15)}`} />
-    <path d={`M${P(0.57, 0.34)} Q${P(0.5, 0.28)} ${P(0.52, 0.19)}`} />
-    <path d={`M${P(-0.42, 0.46)} Q${P(-0.52, 0.36)} ${P(-0.45, 0.25)}`} />
+    <path d={`M${P(-0.3, 0.28)} Q${P(-0.38, 0.14)} ${P(-0.3, 0)}`} /><path d={`M${P(-0.2, 0.28)} Q${P(-0.27, 0.13)} ${P(-0.19, 0)}`} />
+    <path d={`M${P(0.16, 0.28)} Q${P(0.19, 0.14)} ${P(0.16, 0)}`} /><path d={`M${P(0.25, 0.3)} Q${P(0.29, 0.14)} ${P(0.26, 0)}`} />
+    <path d={`M${P(-0.36, 0.38)} Q${P(-0.06, 0.56)} ${P(0.24, 0.43)} Q${P(0.34, 0.36)} ${P(0.28, 0.28)} Q${P(-0.04, 0.24)} ${P(-0.34, 0.27)} Q${P(-0.42, 0.32)} ${P(-0.36, 0.38)} Z`} fill={pal.paper} />
+    <path d={`M${P(-0.37, 0.34)} Q${P(-0.42, 0.2)} ${P(-0.24, 0.2)}`} />
+    <path d={`M${P(0.46, 0.33)} L${P(0.57, 0.28)} Q${P(0.61, 0.24)} ${P(0.56, 0.21)} L${P(0.44, 0.22)}`} fill={pal.paper} />
+    <circle cx={X(0.41)} cy={Y(0.3)} r={0.1 * s} fill={pal.paper} />
+    <circle cx={X(0.585)} cy={Y(0.25)} r={w * 0.6} fill={c} stroke="none" />
+    <path d={`M${P(0.37, 0.39)} Q${P(0.29, 0.35)} ${P(0.32, 0.23)} Q${P(0.36, 0.27)} ${P(0.4, 0.33)}`} fill={pal.paper} />
   </g>;
 };
 

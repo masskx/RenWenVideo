@@ -5,32 +5,133 @@
  "fps": 30,
  "width": 1080,
  "height": 1920,
- "tts": {"provider": "minimax"},
+ "tts": {
+  "provider": "minimax"
+ },
  "leadMs": 100,
  "tailMs": 300,
  "series": "AI 观点 · 长文",
  "credit": "Dan Koe（@thedankoe）X 长文《The most important skill to learn in the next 10 years》",
  "source": "inputs/dankoe-agency-skill/idea.md",
  "maxSeconds": 52,
- "score": {"mood": "wonder", "climax": "quote", "lifts": ["dogs", "steps"], "silences": [{"scene": "dogs", "at": 0, "dur": 0.3}]},
+ "score": {
+  "mood": "wonder",
+  "climax": "quote",
+  "lifts": [
+   "people",
+   "steps"
+  ],
+  "silences": [
+   {
+    "scene": "dogs",
+    "at": 0,
+    "dur": 0.3
+   }
+  ]
+ },
  "steps": [],
  "look": {
-  "theme": "paper", "frame": "full", "header": false, "tour": false, "particles": false, "mascot": false,
-  "cuts": {"big": ["cut"], "small": ["cut"]},
+  "theme": "paper",
+  "frame": "full",
+  "header": false,
+  "tour": false,
+  "particles": false,
+  "mascot": false,
+  "cuts": {
+   "big": [
+    "cut"
+   ],
+   "small": [
+    "cut"
+   ]
+  },
   "captions": "bar",
-  "pk": {"bg": "#F2F2F2", "panel": "#FFFFFF", "ink": "#1E1E1F", "accent": "#EB4A2A", "onAccent": "#F2F2F2", "dim": "#717173"},
+  "pk": {
+   "bg": "#F2F2F2",
+   "panel": "#FFFFFF",
+   "ink": "#1E1E1F",
+   "accent": "#EB4A2A",
+   "onAccent": "#F2F2F2",
+   "dim": "#717173"
+  },
   "breaks": {}
  },
- "keywords": ["650多万次", "agency", "能动性", "自己先动", "再来", "矮墙", "一千条", "得人来定", "愿景和能动性", "挑一件事"],
+ "keywords": [
+  "650多万次",
+  "agency",
+  "能动性",
+  "自己去试",
+  "矮墙",
+  "连想都不去想",
+  "再跨",
+  "一千条",
+  "得人来定",
+  "愿景和能动性",
+  "挑一件事"
+ ],
  "scenes": [
-  {"id": "hook", "visual": "dk.hook", "step": 0, "pace": "normal", "narration": "一篇被看了650多万次的长文，{a}只问一件事：{b}未来十年，最该学什么？"},
-  {"id": "answer", "visual": "dk.answer", "step": 0, "pace": "normal", "narration": "Dan Koe的答案不是哪一项技能，{a}而是agency，能动性：{b}不等谁批准，自己先动。"},
-  {"id": "conform", "visual": "dk.conform", "step": 0, "pace": "normal", "narration": "他说，多数人的脑子还连着一根脐带：{a}大家觉得对，就是对。"},
-  {"id": "iterate", "visual": "dk.iterate", "step": 0, "pace": "normal", "narration": "光动还不够。{a}失败了，复盘，调整，{b}再来。"},
-  {"id": "dogs", "visual": "dk.dogs", "step": 0, "pace": "normal", "narration": "他引了一个实验：{a}狗被电惯了，后来只要跳过一道矮墙就能躲开。{b}可它不跳。"},
-  {"id": "ai", "visual": "dk.ai", "step": 0, "pace": "normal", "narration": "那AI呢？{a}他说AI只是工具：能一口气写一千条帖子，{b}可哪条代表你，得人来定。"},
-  {"id": "quote", "visual": "dk.quote", "step": 0, "pace": "normal", "narration": "他的原话：{a}工具会被替换，愿景和能动性不会。"},
-  {"id": "steps", "visual": "dk.steps", "step": 0, "pace": "normal", "narration": "他自己用AI，是这几步：{a}找个会教的人，让AI总结。{b}补上你的例子，做成提示词，反复改。"},
-  {"id": "end", "visual": "dk.end", "step": 0, "pace": "normal", "narration": "想练能动性？{a}今天就挑一件事。"}
+  {
+   "id": "hook",
+   "visual": "dk.hook",
+   "step": 0,
+   "pace": "normal",
+   "narration": "一篇被看了650多万次的长文，{a}只问一件事：{b}未来十年，最该学什么？"
+  },
+  {
+   "id": "answer",
+   "visual": "dk.answer",
+   "step": 0,
+   "pace": "normal",
+   "narration": "Dan Koe的答案是agency，能动性：{a}不等批准，自己去试，{b}错了就改。"
+  },
+  {
+   "id": "dogs",
+   "visual": "dk.dogs",
+   "step": 0,
+   "pace": "normal",
+   "narration": "多数人为什么不动？{a}他用一个实验解释。狗被电惯了，后来只要跳过一道矮墙就能躲开。{b}可它不跳。"
+  },
+  {
+   "id": "people",
+   "visual": "dk.people",
+   "step": 0,
+   "pace": "normal",
+   "narration": "他说，人也被这样训练过：{a}明明跨得过去，{b}连想都不去想。"
+  },
+  {
+   "id": "iterate",
+   "visual": "dk.iterate",
+   "step": 0,
+   "pace": "normal",
+   "narration": "能动性，就是去跨：{a}摔了，改一改，{b}再跨。"
+  },
+  {
+   "id": "ai",
+   "visual": "dk.ai",
+   "step": 0,
+   "pace": "normal",
+   "narration": "那AI呢？{a}他说AI只是工具：能一口气写一千条帖子，{b}可哪条代表你，得人来定。"
+  },
+  {
+   "id": "quote",
+   "visual": "dk.quote",
+   "step": 0,
+   "pace": "normal",
+   "narration": "他的原话：{a}工具会被替换，愿景和能动性不会。"
+  },
+  {
+   "id": "steps",
+   "visual": "dk.steps",
+   "step": 0,
+   "pace": "normal",
+   "narration": "他自己用AI，是这几步：{a}找个会教的人，让AI总结。{b}补上你的例子，做成提示词，反复改。"
+  },
+  {
+   "id": "end",
+   "visual": "dk.end",
+   "step": 0,
+   "pace": "normal",
+   "narration": "墙不高。{a}今天就挑一件事，跨一次。"
+  }
  ]
 }
