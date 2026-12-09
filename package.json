@@ -31,6 +31,8 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "lint": "eslint src && tsc --noEmit",
+    "lemo:sync": "node scripts/prompts/lemo-sync.mjs",
+    "qa:asr": "python3 scripts/qa/asr.py",
     "explainer:build": "node scripts/build-explainer.mjs --images --voice",
     "explainer:render": "node scripts/render-explainer.mjs",
     "tutorial:voice": "python scripts/generate-tutorial-voice.py",

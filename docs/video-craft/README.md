@@ -48,6 +48,7 @@
 | `scripts/qa/brief.mjs` | 简报检查：简报五项 + 导演十项是否填了、口播字数和成片时长是否超预算；其余只提醒 |
 | `scripts/qa/echo.mjs` | 复述检查：上屏字超过三分之一在复述口播就不过；每秒上屏字数 |
 | `scripts/qa/compare.mjs`、`scripts/qa/jury.mjs` | 和对标 / 最近几支并排；独立评审的评审包 |
+| `scripts/qa/asr.py`（`npm run qa:asr -- <id>`） | 配音听写核对：Whisper 把每场配音听写回来，按读音比对稿子；数字没按原值听到、或连续 2 个以上音节不一样就标出来（英文词只列出，耳朵听）。照 lemo-opuscar 的 `asr_check` 重写 |
 | `scripts/qa/rhythm.mjs` | 节奏体检：画面事件 / 10 s、前 3 秒事件、最长没事件、冻结 ≥ 2 s、首秒响度；自己的片和对标爆款都能量（[学习/X热门项目-2026-12.md](学习/X热门项目-2026-12.md)） |
 | `scripts/qa/frames.mjs` | 逐帧查看页：把一段时间的每一帧做成可以左右键逐帧翻的 HTML，看预备、接触、错相 |
 | `scripts/qa/richness.mjs` | 丰富度检查：每 2.5 秒一格，相邻格平均差 ≥ 10 且没有“几乎没变”才算过 |

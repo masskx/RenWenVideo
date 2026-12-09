@@ -7,9 +7,13 @@
 //   node scripts/prompts/find.mjs --list [--source=mg15]     # every entry id
 // Sources: opus55 (703 prompts) · lemo (51 STYLE.md + DEMO.md + guides) · opuscar98 (98 style prompts) ·
 // mg15 (15 MG style prompts) · ovp (18 Chinese-annotated prompts) · ac55 (prompt templates and case research) ·
-// pdoom · cab (ClaudeAnimationBase) · huashu (huashu-motion: director, rhythm, colour, 20 visual languages, techniques).
+// pdoom · cab (ClaudeAnimationBase) · huashu (huashu-motion: director, rhythm, colour, 20 visual languages, techniques) ·
+// lemo2 (the latest lemo-opuscar — 99 STYLE.md + DEMO.md + guides — from the local clone made by `npm run lemo:sync`;
+// not committed: its docs are CC BY-NC since 2.0.0, see scripts/prompts/lemo-sync.mjs).
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import {LEMO_DIR} from './lemo-sync.mjs';
 
 const LIB = 'docs/video-craft/prompt-library';
 const ALIAS = {
@@ -77,11 +81,34 @@ for (const src of cfg.sources) {
   }
 }
 
+// The latest lemo-opuscar from the local clone, when there is one: lemo2/<style>, lemo2/<style>/demo, lemo2/DIRECTOR …
+if (fs.existsSync(path.join(LEMO_DIR, 'styles'))) {
+  let commit = '';
+  try { commit = execFileSync('git', ['-C', LEMO_DIR, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim(); } catch { /* not a git clone */ }
+  const from = { repo: 'lemomo-ai/lemo-opuscar', commit: commit || 'local', license: '2.0 起：文档 CC BY-NC 4.0 + 做自己片子（含商用）可阅读、照做、改编的许可，不可再分发；代码 MIT。本地克隆，不提交' };
+  const add = (id, title, text, file) => entries.push({ id: `lemo2/${id}`, title, text, file, ...from });
+  for (const f of ['AGENTS.md', 'DIRECTOR.md', 'TECHNIQUE.md', 'MY-STYLES.md', 'core/README.md']) {
+    const file = path.join(LEMO_DIR, f);
+    if (fs.existsSync(file)) add(f.replace(/\.md$/, '').replace('/README', ''), `${f}（最新版）`, fs.readFileSync(file, 'utf8'), file);
+  }
+  for (const slug of fs.readdirSync(path.join(LEMO_DIR, 'styles'))) {
+    const dir = path.join(LEMO_DIR, 'styles', slug);
+    let s = {};
+    try { s = JSON.parse(fs.readFileSync(path.join(dir, 'style.json'), 'utf8')); } catch { continue; }
+    for (const [kind, id] of [['STYLE', slug], ['DEMO', `${slug}/demo`]]) {
+      const file = path.join(dir, `${kind}.md`);
+      if (!fs.existsSync(file)) continue;
+      const title = `${s.cn ?? slug} ${s.en ?? ''}${kind === 'DEMO' ? ' · 样片拆解' : ''} · ${s.category_cn ?? ''} · ${(s.uses || []).join(', ')}`;
+      add(id, title, `${s.line_cn ?? ''}\n\n${fs.readFileSync(file, 'utf8')}`, file);
+    }
+  }
+}
+
 const header = (e) => `${e.id}  ${e.title}\n   ${e.repo}@${e.commit.slice(0, 7)} · ${path.relative('.', e.file)}${e.post ? ` · ${e.post}` : ''}`;
 
 if (show) {
   const e = entries.find((x) => x.id === show) ?? entries.find((x) => x.id.endsWith(`/${show}`));
-  if (!e) { console.error(`没有 ${show}；用 --list 看全部 id`); process.exit(1); }
+  if (!e) { console.error(`没有 ${show}；用 --list 看全部 id${show.startsWith('lemo2/') ? '（lemo2 要先 npm run lemo:sync）' : ''}`); process.exit(1); }
   console.log(`${header(e)}\n   许可：${e.license}${e.remake ? `\n   重制：${e.remake}` : ''}\n\n${e.text}`);
   process.exit(0);
 }

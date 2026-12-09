@@ -30,6 +30,8 @@ const lib = 'docs/video-craft/prompt-library';
 const lemoPin = (() => { try { return JSON.parse(fs.readFileSync(`${lib}/sources.json`, 'utf8')).sources.find((x) => x.repo === 'lemomo-ai/lemo-opuscar')?.pinned; } catch { return null; } })();
 const templateIds = (v) => [...v.matchAll(/\b(lemo|opuscar98|mg15|huashu|ovp)\/([\w.-]+)/g)].filter(([, src, name]) =>
   src === 'lemo' ? fs.existsSync(`${lib}/vendor/lemomo-ai__lemo-opuscar/${lemoPin}/styles/${name}/STYLE.md`)
+    // styles added after the pinned snapshot (lemo-opuscar 2.0: 99 styles) live in the local clone (npm run lemo:sync)
+    || fs.existsSync(`.cache/lemo-opuscar/styles/${name}/STYLE.md`)
     : src === 'opuscar98' ? Number(name) >= 1 && Number(name) <= 98 : true).map((m) => m[0]);
 const fields = {};
 if (!storyboard) fail.push(`没有分镜文件 tutorials/${id}.storyboard.md（模板：docs/video-craft/分镜模板.md）`);
@@ -56,7 +58,7 @@ else {
       const tpl = directing.match(/^-\s*模板[：:]\s*(.*)$/m)?.[1].trim() ?? '';
       const delivered = fs.existsSync(`douyin/${id}/video.mp4`) && !tpl;
       const msg = !tpl ? '导演一节缺「模板」：从模板库选最合适的一个并照它做（lemo/<风格> 或 opuscar98/<号>；prompt-library/选用指南.md §〇）'
-        : !templateIds(tpl).length ? `「模板」里没有库里存在的模板 id（写成 lemo/caption-news、opuscar98/88 这样；查：node scripts/prompts/find.mjs --list --source=lemo）：${tpl}` : '';
+        : !templateIds(tpl).length ? `「模板」里没有库里存在的模板 id（写成 lemo/caption-news、opuscar98/88 这样；查：node scripts/prompts/find.mjs --list --source=lemo；2.0 新增的风格先 npm run lemo:sync，再 --source=lemo2）：${tpl}` : '';
       if (msg) (delivered ? warn : fail).push(msg);
       // 「模板改造」 (user, 2026-10-28: customise the template to the content so the films don't all look the same; lemo
       // MY-STYLES.md): 3–5 changes to the base, each "what: base → now (why)", separated by ；. Free per film anyway:

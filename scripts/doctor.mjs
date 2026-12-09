@@ -16,6 +16,7 @@ const exists = (p) => fs.existsSync(path.isAbsolute(p) ? p : path.join(REPO, p))
 check('必需', 'node_modules（remotion、puppeteer-core）', exists('node_modules/remotion') && exists('node_modules/puppeteer-core'), 'npm ci');
 check('必需', 'ffmpeg / ffprobe', has('ffmpeg') && has('ffprobe'), '装 ffmpeg（环境的 setup script）');
 check('必需', 'python3（配音脚本）', has('python3', ['--version']), '装 python3');
+check('可选', 'faster-whisper（配音听写核对：scripts/qa/asr.py）', has('python3', ['-c', 'import faster_whisper']), 'pip install faster-whisper pypinyin（模型 small 第一次用时从 huggingface.co 下载 ≈ 480 MB）');
 check('可选', 'pypinyin（主持人对口型的口形：scripts/host/mouth.py）', has('python3', ['-c', 'import pypinyin']), 'pip install pypinyin（没有也能渲：口形一律中性，开合仍按配音）');
 // Cloud containers have shipped different headless-shell builds; accept whichever is installed.
 const shells = ['/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell', '/opt/pw-browsers/chromium_headless_shell-1194/chrome-linux/headless_shell'];
@@ -31,6 +32,9 @@ let sysFont = false;
 try { sysFont = /Noto Sans CJK SC|Source Han Sans/i.test(execFileSync('fc-list', {encoding: 'utf8'})); } catch { /* no fontconfig */ }
 check('可选', '系统思源黑体（没有也行：用仓库里的 RW Sans）', sysFont, '可不管；装上后字幕和仓库版本一致');
 check('必需', '做片方法文档（导演方法 / 经验 / 速查）', ['docs/video-craft/导演方法.md', 'docs/video-craft/经验.md', 'docs/video-craft/quick-reference.md'].every(exists), 'git pull origin main');
+let lemo = '';
+try { lemo = execFileSync('node', [path.join(REPO, 'scripts/prompts/lemo-sync.mjs'), '--check'], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim(); } catch { /* no clone yet */ }
+check('可选', `模板库最新版 lemo-opuscar 本地克隆${lemo ? `（${lemo}）` : ''}`, lemo, 'npm run lemo:sync（选模板时能看到 2.0 新增的 40 种风格；不提交）');
 check('可选', '参考库代码快照（prompt-library/code）', exists('docs/video-craft/prompt-library/code'), 'git pull origin main');
 
 let branch = '';
