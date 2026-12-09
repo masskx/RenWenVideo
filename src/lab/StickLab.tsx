@@ -2,7 +2,6 @@ import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {font} from '../tutorial/theme';
 import {inter, plex} from '../tutorial/fonts';
-import {HostFrame} from '../tutorial/host';
 import {ChainFig, GroundLine, HandChain, LineDog, LowWall, Pal, POSE, ShockFloor, StickFig, Tool} from '../tutorial/stick-kit';
 
 // StickLab: style frames for dankoe-agency-skill (template lemo/stick-explainer) before voicing (导演方法 §三.6).
@@ -110,5 +109,4 @@ const Shot: React.FC<{shot: StickShot}> = ({shot}) => {
 
 export const StickLab: React.FC<{shot: StickShot}> = ({shot}) => <AbsoluteFill style={{background: PAL.paper}}>
   <Shot shot={shot} />
-  <div style={{position: 'absolute', left: 866, top: 150}}><HostFrame f={0} size={150} mode="window" colors={{panel: '#FFFFFF', accent: PAL.accent, ink: PAL.ink, bg: PAL.paper}} expr="smile" /></div>
 </AbsoluteFill>;

@@ -17,8 +17,9 @@ const storyboard = [`tutorials/${id}.storyboard.md`, `explainers/${id}.storyboar
 const fail = [], warn = [];
 const cfg0 = fs.existsSync(`tutorials/${id}.json`) ? JSON.parse(fs.readFileSync(`tutorials/${id}.json`, 'utf8')) : null;
 
-// The host IP (user, 2026-11-01: incorporate the animated character into each video; docs/video-craft/IP形象.md).
-if (cfg0 && !cfg0.host && !fs.existsSync(`douyin/${id}/video.mp4`)) warn.push('配置里没有 "host"：每支片都带账号主持人（钩子 / 转折 / 高潮 / 结尾；docs/video-craft/IP形象.md）');
+// No host IP in new films (user, 2026-12-09: "From now on, please don't use my personal brand image in any future videos").
+// Films already packaged (douyin/<id>/video.mp4) keep theirs so they still re-render.
+if (cfg0?.host && !fs.existsSync(`douyin/${id}/video.mp4`)) fail.push('配置里有 "host"：用户 2026-12-09 起新片不再使用账号主持人形象，删掉 "host"（docs/video-craft/IP形象.md 顶部）');
 
 const REQUIRED = ['钩子台词', '钩子画面', '核心看点', '结尾台词', '标题·视频号', '标题·抖音', '标题·小红书'];
 // Directing decisions (导演方法.md §三): each is one line in "## 导演"; where it comes from is in 分镜模板.md.

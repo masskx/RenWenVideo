@@ -21,15 +21,6 @@
   "pk": {"bg": "#F2F2F2", "panel": "#FFFFFF", "ink": "#1E1E1F", "accent": "#EB4A2A", "onAccent": "#F2F2F2", "dim": "#717173"},
   "breaks": {}
  },
- "host": {
-  "mode": "window", "x": 866, "y": 150, "size": 150,
-  "colors": {"panel": "#FFFFFF", "accent": "#EB4A2A", "ink": "#1E1E1F", "bg": "#F2F2F2"},
-  "scenes": {
-   "hook": {"expr": "surprise", "pose": "idle", "look": [-0.6, 0.4], "beats": [{"at": 2.4, "pose": "nod", "expr": "serious"}]},
-   "dogs": {"expr": "think", "pose": "think", "look": [-0.6, 0.3]},
-   "end": {"expr": "calm", "pose": "idle", "beats": [{"at": 0.8, "pose": "nod", "expr": "smile"}]}
-  }
- },
  "keywords": ["650多万次", "agency", "能动性", "自己先动", "再来", "矮墙", "一千条", "得人来定", "愿景和能动性", "挑一件事"],
  "scenes": [
   {"id": "hook", "visual": "dk.hook", "step": 0, "pace": "normal", "narration": "一篇被看了650多万次的长文，{a}只问一件事：{b}未来十年，最该学什么？"},
