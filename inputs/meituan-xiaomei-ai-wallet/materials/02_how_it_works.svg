@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <style>
+      .sans { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Alibaba PuHuiTi 3.0',sans-serif; }
+    </style>
+  </defs>
+  <rect width="1080" height="1920" fill="#fff7e3"/>
+  <!-- side decoration -->
+  <rect x="0" y="0" width="24" height="1920" fill="#ffd43b"/>
+  <circle cx="1010" cy="170" r="160" fill="#ffe8a3" opacity="0.6"/>
+
+  <g class="sans">
+    <text x="80" y="176" font-size="86" font-weight="900" fill="#171717">它怎么替你花钱？</text>
+    <text x="84" y="246" font-size="44" font-weight="700" fill="#6b5a2a">三步，都在你画的圈里</text>
+
+    <!-- step 1 -->
+    <rect x="80" y="310" width="920" height="250" rx="34" fill="#ffd43b"/>
+    <circle cx="154" cy="435" r="48" fill="#171717"/>
+    <text x="154" y="457" text-anchor="middle" font-size="58" font-weight="900" fill="#ffd43b">1</text>
+    <text x="230" y="420" font-size="58" font-weight="900" fill="#171717">说一句</text>
+    <text x="230" y="490" font-size="38" font-weight="700" fill="#3d3311">点外卖、买菜、订座、打车</text>
+    <text x="230" y="538" font-size="32" font-weight="600" fill="#5a4b17">也能直接打实时语音电话，边聊边办</text>
+
+    <!-- step 2 -->
+    <rect x="80" y="590" width="920" height="250" rx="34" fill="#ffffff" stroke="#ecd999" stroke-width="4"/>
+    <circle cx="154" cy="715" r="48" fill="#ffd43b"/>
+    <text x="154" y="737" text-anchor="middle" font-size="58" font-weight="900" fill="#171717">2</text>
+    <text x="230" y="700" font-size="58" font-weight="900" fill="#171717">先定规则</text>
+    <text x="230" y="770" font-size="38" font-weight="700" fill="#3d3311">单笔与周期预算、品类或商家</text>
+    <text x="230" y="818" font-size="32" font-weight="600" fill="#6b5a2a">还有使用频次和有效期，随时可改可停</text>
+
+    <!-- step 3 -->
+    <rect x="80" y="870" width="920" height="270" rx="34" fill="#171717"/>
+    <circle cx="154" cy="1005" r="48" fill="#ffd43b"/>
+    <text x="154" y="1027" text-anchor="middle" font-size="58" font-weight="900" fill="#171717">3</text>
+    <text x="230" y="990" font-size="58" font-weight="900" fill="#fff7e3">它来办</text>
+    <text x="230" y="1060" font-size="38" font-weight="700" fill="#ffe082">在授权范围内：挑选、比价、领券</text>
+    <text x="230" y="1108" font-size="38" font-weight="700" fill="#ffe082">下单、支付，都记在账上</text>
+
+    <!-- bottom note -->
+    <rect x="80" y="1186" width="920" height="170" rx="30" fill="#fff0bf" stroke="#e1b62f" stroke-width="4"/>
+    <text x="540" y="1256" text-anchor="middle" font-size="50" font-weight="900" fill="#4b3700">超出限额 → 执行前二次确认</text>
+    <text x="540" y="1314" text-anchor="middle" font-size="38" font-weight="700" fill="#6b5200">授权和开关随时可停</text>
+
+    <text x="84" y="1410" font-size="30" fill="#75684a">据美团官方发布、App Store 页面介绍整理｜流程示意</text>
+    <text x="84" y="1454" font-size="30" fill="#75684a">2026-12-21 观察 · 自绘字卡</text>
+  </g>
+</svg>

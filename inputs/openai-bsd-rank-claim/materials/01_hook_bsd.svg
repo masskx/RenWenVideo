@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07131f"/>
+      <stop offset="1" stop-color="#10283a"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2c3c"/>
+      <stop offset="1" stop-color="#0c2433"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Alibaba PuHuiTi 3.0',sans-serif; }
+      .num { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <!-- faint paper stack decoration -->
+  <g opacity="0.18" transform="rotate(8 880 1180)">
+    <rect x="650" y="940" width="360" height="470" rx="10" fill="none" stroke="#9fc8e0" stroke-width="3"/>
+    <rect x="630" y="960" width="360" height="470" rx="10" fill="none" stroke="#9fc8e0" stroke-width="3"/>
+    <rect x="610" y="980" width="360" height="470" rx="10" fill="none" stroke="#9fc8e0" stroke-width="3"/>
+  </g>
+
+  <g class="sans">
+    <rect x="84" y="126" width="530" height="62" rx="31" fill="#163549" stroke="#2d5b73" stroke-width="2"/>
+    <text x="116" y="168" font-size="34" font-weight="700" fill="#b6d3e6" letter-spacing="1">OPENAI/MATH · 12.20 合并</text>
+
+    <text x="78" y="400" class="num" font-size="250" font-weight="900" fill="#f2e8d5" letter-spacing="-6">896</text>
+    <text x="590" y="398" font-size="118" font-weight="900" fill="#f2e8d5">页手稿</text>
+    <text x="84" y="500" font-size="58" font-weight="700" fill="#c7d8e5">23,600 个 Lean 证明文件</text>
+
+    <!-- check panel -->
+    <rect x="70" y="590" width="940" height="410" rx="40" fill="url(#panel)" stroke="#2b6f5c" stroke-width="4"/>
+    <circle cx="250" cy="795" r="126" fill="#17694b" stroke="#55d698" stroke-width="8"/>
+    <path d="M184 797 L230 845 L322 742" fill="none" stroke="#9af5c3" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="420" y="792" class="num" font-size="136" font-weight="900" fill="#7cf0ad">48 / 48</text>
+    <text x="424" y="866" font-size="56" font-weight="800" fill="#f2e8d5">MIT 教授独立检查</text>
+    <text x="424" y="930" font-size="44" font-weight="600" fill="#c7d8e5">6 项 Lean 陈述全过</text>
+    <text x="424" y="988" font-size="44" font-weight="600" fill="#c7d8e5">仅用 3 条标准公理</text>
+  </g>
+
+  <!-- amber stamp -->
+  <g transform="rotate(-3 540 1190)">
+    <rect x="70" y="1070" width="940" height="240" rx="26" fill="#2b2410" stroke="#f4b942" stroke-width="7"/>
+    <text x="540" y="1158" text-anchor="middle" class="sans" font-size="46" font-weight="700" fill="#f6cf72" letter-spacing="3">克雷数学研究所官网</text>
+    <text x="540" y="1252" text-anchor="middle" class="sans" font-size="82" font-weight="900" fill="#ffd166">仍列：未解决</text>
+  </g>
+
+  <g class="sans">
+    <text x="84" y="1382" font-size="30" fill="#8fa7ba">据 openai/math PR #10、MIT Andrew Sutherland 检查页、Clay 官网</text>
+    <text x="84" y="1428" font-size="30" fill="#8fa7ba">2026-12-21 观察 · 自绘示意素材</text>
+  </g>
+</svg>

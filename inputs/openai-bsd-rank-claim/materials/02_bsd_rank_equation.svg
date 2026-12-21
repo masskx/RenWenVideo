@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a2422"/>
+      <stop offset="1" stop-color="#071a19"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Alibaba PuHuiTi 3.0',sans-serif; }
+      .math { font-family: 'STIX Two Text','Cambria Math','Noto Serif CJK SC',serif; font-style: italic; }
+    </style>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg2)"/>
+  <!-- chalk dust -->
+  <g opacity="0.08" fill="#d8fff0">
+    <circle cx="950" cy="190" r="150"/>
+    <circle cx="120" cy="1640" r="220"/>
+  </g>
+
+  <g class="sans">
+    <text x="84" y="160" font-size="42" font-weight="700" fill="#8ecdb8" letter-spacing="2">BSD 猜想 · 秩等式</text>
+    <text x="80" y="282" font-size="92" font-weight="900" fill="#f4ecd8">它到底在说什么？</text>
+
+    <!-- equation panel -->
+    <rect x="64" y="360" width="952" height="410" rx="38" fill="#103a34" stroke="#2f7262" stroke-width="4"/>
+
+    <text x="250" y="510" text-anchor="middle" class="math" font-size="68" font-weight="700" fill="#ffe08a">rank E(Q)</text>
+    <text x="250" y="590" text-anchor="middle" font-size="44" font-weight="700" fill="#f4ecd8">有理点群里</text>
+    <text x="250" y="650" text-anchor="middle" font-size="44" font-weight="700" fill="#f4ecd8">有几个独立方向</text>
+
+    <text x="514" y="540" text-anchor="middle" class="sans" font-size="120" font-weight="900" fill="#84efc0">=</text>
+
+    <text x="772" y="510" text-anchor="middle" class="math" font-size="66" font-weight="700" fill="#84efc0">ord<tspan font-size="34" dy="22">s=1</tspan><tspan dy="-22" font-style="normal"> </tspan><tspan font-size="62">L(E,s)</tspan></text>
+    <text x="772" y="590" text-anchor="middle" font-size="44" font-weight="700" fill="#f4ecd8">L 函数在 s=1 处</text>
+    <text x="772" y="650" text-anchor="middle" font-size="44" font-weight="700" fill="#f4ecd8">零点有几阶</text>
+
+    <rect x="112" y="698" width="856" height="48" rx="24" fill="#0a2422"/>
+    <text x="540" y="732" text-anchor="middle" font-size="32" fill="#a9d8c8">示意图 · 公式按 OpenAI 论文与克雷官网表述</text>
+
+    <!-- why panel -->
+    <rect x="64" y="820" width="952" height="470" rx="38" fill="#0d2e2a" stroke="#24584d" stroke-width="3"/>
+    <text x="112" y="902" font-size="54" font-weight="900" fill="#ffe08a">为什么值得较真？</text>
+    <circle cx="116" cy="980" r="8" fill="#84efc0"/>
+    <text x="146" y="996" font-size="44" font-weight="600" fill="#f4ecd8">克雷研究所把它列为七大千禧年难题之一</text>
+    <circle cx="116" cy="1062" r="8" fill="#84efc0"/>
+    <text x="146" y="1078" font-size="44" font-weight="600" fill="#f4ecd8">Wiles 的官方问题描述问的就是这个秩等式</text>
+    <circle cx="116" cy="1144" r="8" fill="#f4b942"/>
+    <text x="146" y="1160" font-size="44" font-weight="600" fill="#f4ecd8">完整 BSD 还有首项系数；一般情形仍未定</text>
+    <text x="146" y="1240" font-size="34" fill="#9fcfbd">注：OpenAI 在论文 README 中明确保留了这项边界</text>
+
+    <text x="84" y="1380" font-size="30" fill="#78a99b">来源：openai/math 论文 README（2026-12-19 版）· 克雷官网 BSD 页</text>
+    <text x="84" y="1426" font-size="30" fill="#78a99b">2026-12-21 观察 · 自绘科普字卡</text>
+  </g>
+</svg>

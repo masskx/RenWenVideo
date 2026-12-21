@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <style>
+      .sans { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Alibaba PuHuiTi 3.0',sans-serif; }
+    </style>
+  </defs>
+  <rect width="1080" height="1920" fill="#f3ebdc"/>
+  <!-- faint ruled lines -->
+  <g opacity="0.35" stroke="#d8cbb4" stroke-width="2">
+    <line x1="0" y1="1460" x2="1080" y2="1460"/>
+    <line x1="0" y1="1510" x2="1080" y2="1510"/>
+  </g>
+
+  <g class="sans">
+    <text x="80" y="170" font-size="78" font-weight="900" fill="#19232e">过了 48 项检查，</text>
+    <text x="80" y="270" font-size="78" font-weight="900" fill="#19232e">然后呢？</text>
+    <text x="82" y="336" font-size="42" font-weight="700" fill="#4e5b68">机器检查 ≠ 同行评审 ≠ 克雷奖</text>
+
+    <!-- left: checked -->
+    <rect x="66" y="392" width="410" height="700" rx="34" fill="#e1f3e8" stroke="#24895b" stroke-width="4"/>
+    <circle cx="126" cy="470" r="28" fill="#1e8a5b"/>
+    <path d="M112 470 l10 11 l20 -22" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="170" y="490" font-size="56" font-weight="900" fill="#176a46">已通过</text>
+    <text x="94" y="585" font-size="40" font-weight="800" fill="#19232e">6 项 Lean 陈述</text>
+    <text x="94" y="650" font-size="40" font-weight="800" fill="#19232e">48/48 项检查全过</text>
+    <text x="94" y="715" font-size="40" font-weight="800" fill="#19232e">仅 3 条标准公理</text>
+    <line x1="94" y1="760" x2="448" y2="760" stroke="#a8d5bf" stroke-width="3"/>
+    <text x="94" y="815" font-size="32" font-weight="600" fill="#315143">MIT 的 Andrew</text>
+    <text x="94" y="858" font-size="32" font-weight="600" fill="#315143">Sutherland 在隔离</text>
+    <text x="94" y="901" font-size="32" font-weight="600" fill="#315143">机器上复跑</text>
+    <text x="94" y="970" font-size="30" fill="#49665a">检查对象：Lean</text>
+    <text x="94" y="1010" font-size="30" fill="#49665a">形式化陈述</text>
+
+    <!-- right: open -->
+    <rect x="512" y="392" width="496" height="700" rx="34" fill="#fbefd5" stroke="#c08a25" stroke-width="4"/>
+    <circle cx="572" cy="470" r="28" fill="none" stroke="#a66d10" stroke-width="7"/>
+    <text x="616" y="490" font-size="56" font-weight="900" fill="#8d5c0c">还没发生</text>
+    <text x="540" y="585" font-size="40" font-weight="800" fill="#19232e">论文同行评审</text>
+    <text x="540" y="650" font-size="40" font-weight="800" fill="#19232e">完整 BSD 首项系数公式</text>
+    <text x="540" y="715" font-size="40" font-weight="800" fill="#19232e">克雷研究所的评审</text>
+    <line x1="540" y1="760" x2="976" y2="760" stroke="#e0c58a" stroke-width="3"/>
+    <text x="540" y="815" font-size="32" font-weight="600" fill="#5a4a2c">OpenAI 论文 README：</text>
+    <text x="540" y="858" font-size="32" font-weight="600" fill="#5a4a2c">首项系数在一般情形</text>
+    <text x="540" y="901" font-size="32" font-weight="600" fill="#5a4a2c">仍未确定</text>
+    <text x="540" y="970" font-size="30" fill="#6e5b38">克雷官网 12 月 21 日</text>
+    <text x="540" y="1010" font-size="30" fill="#6e5b38">仍标：Unsolved</text>
+
+    <!-- bottom banner -->
+    <rect x="66" y="1150" width="948" height="170" rx="28" fill="#19232e"/>
+    <text x="540" y="1220" text-anchor="middle" font-size="58" font-weight="900" fill="#ffe3a3">48/48 是硬进展，</text>
+    <text x="540" y="1290" text-anchor="middle" font-size="58" font-weight="900" fill="#ffe3a3">不是颁奖礼。</text>
+
+    <text x="80" y="1390" font-size="30" fill="#6c6456">来源：MIT 检查页（2026-12-20 更新）、openai/math、Clay 官网</text>
+    <text x="80" y="1432" font-size="30" fill="#6c6456">2026-12-21 观察 · 自绘对比字卡</text>
+  </g>
+</svg>

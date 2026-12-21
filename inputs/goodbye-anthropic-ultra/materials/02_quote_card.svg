@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b110d"/>
+      <stop offset="1" stop-color="#2e1b14"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Alibaba PuHuiTi 3.0',sans-serif; }
+    </style>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#night)"/>
+  <rect x="0" y="0" width="22" height="1920" fill="#d64535"/>
+
+  <g class="sans">
+    <text x="52" y="410" font-size="320" font-weight="900" fill="#d64535" opacity="0.9">“</text>
+
+    <text x="82" y="548" font-size="88" font-weight="900" fill="#f8eede">我不愿让一家</text>
+    <text x="82" y="654" font-size="88" font-weight="900" fill="#f8eede">硅谷公司，</text>
+    <text x="82" y="760" font-size="88" font-weight="900" fill="#f8eede">随它的心情决定</text>
+    <text x="82" y="866" font-size="88" font-weight="900" fill="#f8eede">我能谈什么、</text>
+    <text x="82" y="972" font-size="88" font-weight="900" fill="#ffd166">想什么。</text>
+
+    <line x1="84" y1="1036" x2="996" y2="1036" stroke="#5c3d2e" stroke-width="3"/>
+
+    <text x="84" y="1110" font-size="36" fill="#d1bea9">I'm not giving a single Silicon Valley corporation</text>
+    <text x="84" y="1166" font-size="36" fill="#d1bea9">permission to decide what I'm allowed to talk</text>
+    <text x="84" y="1222" font-size="36" fill="#d1bea9">or think about at their whims.</text>
+
+    <text x="84" y="1326" font-size="38" font-weight="700" fill="#f0d9b5">— verne.sh《Goodbye, Anthropic》2026-12-20</text>
+    <text x="84" y="1410" font-size="28" fill="#9b8472">引文为作者原文；中译按原意整理｜自绘字卡</text>
+  </g>
+</svg>

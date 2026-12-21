@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="slate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1b27"/>
+      <stop offset="1" stop-color="#0a131c"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC','Alibaba PuHuiTi 3.0',sans-serif; }
+      .num { font-family: 'Noto Sans CJK SC','Noto Sans SC','Source Han Sans SC',sans-serif; font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#slate)"/>
+
+  <g class="sans">
+    <text x="78" y="172" font-size="72" font-weight="900" fill="#f2e8d5">一篇退订宣言，为什么刷屏？</text>
+
+    <line x1="110" y1="300" x2="110" y2="1270" stroke="#31465a" stroke-width="4"/>
+
+    <!-- node 1 -->
+    <circle cx="110" cy="386" r="18" fill="#f4b942"/>
+    <rect x="170" y="300" width="152" height="60" rx="30" fill="#f4b942"/>
+    <text x="246" y="342" text-anchor="middle" font-size="34" font-weight="900" fill="#1b130f">12.18</text>
+    <text x="350" y="344" font-size="34" font-weight="700" fill="#9fb6c9">Anthropic 官方公告</text>
+    <text x="170" y="430" font-size="52" font-weight="900" fill="#f2e8d5">收紧 AI 研究护栏</text>
+    <text x="170" y="496" font-size="38" font-weight="600" fill="#bfd0de">下一代 Opus 将拦截大模型预训练研究</text>
+    <text x="170" y="550" font-size="38" font-weight="600" fill="#bfd0de">官方称内部研究模型不受此限</text>
+
+    <!-- node 2 -->
+    <circle cx="110" cy="734" r="18" fill="#f4b942"/>
+    <rect x="170" y="650" width="152" height="60" rx="30" fill="#f4b942"/>
+    <text x="246" y="692" text-anchor="middle" font-size="34" font-weight="900" fill="#1b130f">12.20</text>
+    <text x="350" y="694" font-size="34" font-weight="700" fill="#9fb6c9">作者博客 · 北京时间 12.21 早上</text>
+    <text x="170" y="778" font-size="52" font-weight="900" fill="#f2e8d5">《Goodbye, Anthropic》发布</text>
+    <text x="170" y="844" font-size="38" font-weight="600" fill="#bfd0de">作者自述：已花 $5,945.90，</text>
+    <text x="170" y="898" font-size="38" font-weight="600" fill="#bfd0de">取消全部 Ultra，导出数据、删除 App</text>
+
+    <!-- node 3 -->
+    <circle cx="110" cy="1066" r="18" fill="#ff6b57"/>
+    <rect x="170" y="982" width="152" height="60" rx="30" fill="#ff6b57"/>
+    <text x="246" y="1024" text-anchor="middle" font-size="34" font-weight="900" fill="#1b130f">12.21</text>
+    <text x="350" y="1026" font-size="34" font-weight="700" fill="#9fb6c9">Hacker News 热门讨论</text>
+    <text x="170" y="1110" font-size="52" font-weight="900" fill="#f2e8d5">一篇短文冲上首页</text>
+    <text x="170" y="1220" class="num" font-size="96" font-weight="900" fill="#ffd166">1,371 分</text>
+    <text x="640" y="1210" class="num" font-size="56" font-weight="900" fill="#f2e8d5">677 条评论</text>
+    <text x="170" y="1280" font-size="34" font-weight="600" fill="#bfd0de">本轮观察时 · 支持与反对都在吵</text>
+
+    <line x1="170" y1="1320" x2="1000" y2="1320" stroke="#31465a" stroke-width="2"/>
+    <text x="170" y="1372" font-size="28" fill="#9fb6c9">同期 HN 帖《Opus 5.5 拒碰生物类代码》：1,853 分、552 条评论</text>
+    <text x="170" y="1418" font-size="26" fill="#7f95a8">来源：Anthropic 公告、verne.sh、HN｜2026-12-21 观察 · 自绘示意</text>
+  </g>
+</svg>
